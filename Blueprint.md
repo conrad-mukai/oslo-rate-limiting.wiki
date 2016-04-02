@@ -1,10 +1,10 @@
 # Goal
 
-Protect the Keystone API from excessive usage.
+Rate limiter implemented as middleware.
 
 # Scope
 
-This rate limiter is purely a software based solution. The change requires the addition of contrib code as well as paste configuration changes.
+This rate limiter is purely a software based solution. The change requires paste configuration modifications.
 
 # Proposed Solution
 
@@ -14,7 +14,7 @@ To insure that requests are processed quickly the rate limiter will be implement
 
 The rate limiters are registered into a dictionary mapping method/path to the following:
 
-1. A function that retrieves a key parameter from the request. An example of such a parameter would be the user specified during token creation.
+1. A function that retrieves a key parameter from the request. Examples of such a parameter would be the user making the request or the IP address of the host from which the request originates.
 1. A rate limit in requests/second.
 1. A dictionary mapping the key to an object containing a circular queue and a time recording the last queue rotation time.
 
